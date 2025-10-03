@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="my.css">
+</head>
+<body>
+  <div class="container my-4">
+    <h2 class="text-center mb-4">여행지 수정</h2>
+
+    <form name="editForm" onsubmit="return validateEdit()">
+      <div class="mb-3">
+        <label for="place" class="form-label">여행지 이름 *</label>
+        <input type="text" class="form-control" id="place" name="place" value="마우나케아산">
+      </div>
+
+      <div class="mb-3">
+        <label for="country" class="form-label">국가 *</label>
+        <input type="text" class="form-control" id="country" name="country" value="미국">
+      </div>
+
+      <div class="mb-3">
+        <label for="city" class="form-label">도시 *</label>
+        <input type="text" class="form-control" id="city" name="city" value="하와이">
+      </div>
+
+      <div class="mb-3">
+        <label for="date" class="form-label">방문일 *</label>
+        <input type="date" class="form-control" id="date" name="date" value="2025-07-13">
+      </div>
+
+      <div class="mb-3">
+        <label for="rating" class="form-label">추천도 (1~5)</label>
+        <input type="number" class="form-control" id="rating" name="rating" min="1" max="5" value="5">
+      </div>
+
+      <div class="mb-3">
+        <label for="memo" class="form-label">메모</label>
+        <textarea class="form-control" id="memo" name="memo" rows="3">해발 4500m 산위에서 보는 선셋은 매우 환상적이였음!!</textarea>
+      </div>
+
+      <div class="d-flex justify-content-between">
+        <button type="submit" class="btn btn-warning">확인</button>
+        <a href="index.html" class="btn btn-secondary">취소</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function validateEdit() {
+      let place = document.forms["editForm"]["place"].value.trim();
+      let country = document.forms["editForm"]["country"].value.trim();
+      let city = document.forms["editForm"]["city"].value.trim();
+      let date = document.forms["editForm"]["date"].value;
+      let rating = document.forms["editForm"]["rating"].value;
+
+      if (place === "") {
+        alert("여행지 이름을 입력하세요.");
+        return false;
+      }
+      if (country === "") {
+        alert("국가를 입력하세요.");
+        return false;
+      }
+      if (city === "") {
+        alert("도시를 입력하세요.");
+        return false;
+      }
+      if (date === "") {
+        alert("방문일을 선택하세요.");
+        return false;
+      }
+      if (rating !== "" && (rating < 1 || rating > 5)) {
+        alert("추천도는 1에서 5 사이여야 합니다.");
+        return false;
+      }
+
+      if (confirm("게시물을 수정할까요?")) {
+        alert("게시물이 수정되었습니다.");
+        window.location.href = "index.html";
+      }
+      return false;
+    }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
